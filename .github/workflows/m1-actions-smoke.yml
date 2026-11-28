@@ -1,0 +1,39 @@
+name: M1 Actions runner smoke test
+
+on:
+  push:
+    branches:
+      - main
+      - feature/m1.5-actions-smoke-test
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Report runner environment
+        run: |
+          echo "GitHub Actions runner started successfully"
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Ref: $GITHUB_REF"
+          echo "Commit: $GITHUB_SHA"
+          uname -a
+
+      - name: Verify Python 3.12 availability
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Report Python and pip
+        run: |
+          python --version
+          python -m pip --version

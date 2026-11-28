@@ -7,11 +7,13 @@
 - [ ] Review and merge the foundation pull request.
 
 ## M1 — Upstream TensorTrade verification
-- [ ] Select and pin an exact upstream TensorTrade commit.
+- [x] Select and pin an exact upstream TensorTrade commit.
 - [ ] Resolve documented Python and dependency-version inconsistencies.
 - [ ] Verify installation in a clean Python 3.12 environment.
 - [ ] Run the upstream unit tests and one official example.
 - [ ] Record logs, versions, and known limitations.
+
+M1 evidence and verification workflow: [UPSTREAM_VERIFICATION.md](UPSTREAM_VERIFICATION.md).
 
 ## M2 — Minimal Streamlit proof of integration
 - [ ] Launch Streamlit independently.

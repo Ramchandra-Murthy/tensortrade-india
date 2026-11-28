@@ -2,7 +2,7 @@ name: Upstream TensorTrade verification
 
 on:
   push:
-    branches: ["feature/m1.2-committed-lock"]
+    branches: [main, "feature/m1.3-lock-recovery"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -10,9 +10,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: upstream-verification-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   upstream-python312:
+    name: Generate and verify Python 3.12 lock
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Check out TensorTrade India
         uses: actions/checkout@v4
@@ -28,9 +34,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
 
-      - name: Install pinned lock generator from a wheel
+      - name: Install pinned lock generator
         run: python -m pip install --only-binary=:all: "uv==0.9.5"
 
       - name: Compile hash-verified Python 3.12 dependency lock
@@ -42,14 +47,14 @@ jobs:
             upstream/requirements.txt \
             --output-file requirements-upstream-py312.lock
 
-      - name: Install dependencies from the generated lock
+      - name: Install dependencies from generated lock
         run: |
           python -m pip install \
             --only-binary=:all: \
             --require-hashes \
             -r requirements-upstream-py312.lock
 
-      - name: Upload generated dependency lock for review and commit
+      - name: Upload generated dependency lock for review
         uses: actions/upload-artifact@v4
         with:
           name: tensortrade-upstream-python312-lock
@@ -57,7 +62,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Expose pinned upstream source without installing/building it
+      - name: Expose pinned upstream source
         run: echo "PYTHONPATH=$GITHUB_WORKSPACE/upstream" >> "$GITHUB_ENV"
 
       - name: Verify import and upstream version

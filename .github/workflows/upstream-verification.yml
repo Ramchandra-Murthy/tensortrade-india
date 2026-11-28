@@ -2,26 +2,22 @@ name: Upstream TensorTrade verification
 
 on:
   push:
-    branches: [main, "feature/m1.3-lock-recovery"]
+    branches:
+      - main
+      - feature/m1.4-runner-diagnostic
   pull_request:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: upstream-verification-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   upstream-python312:
-    name: Generate and verify Python 3.12 lock
     runs-on: ubuntu-latest
-    timeout-minutes: 45
     steps:
-      - name: Check out TensorTrade India
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Check out pinned upstream TensorTrade
         uses: actions/checkout@v4
@@ -35,6 +31,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Confirm runner and toolchain
+        run: |
+          python --version
+          python -m pip --version
+          git -C upstream rev-parse HEAD
+
       - name: Install pinned lock generator
         run: python -m pip install --only-binary=:all: "uv==0.9.5"
 
@@ -47,12 +49,8 @@ jobs:
             upstream/requirements.txt \
             --output-file requirements-upstream-py312.lock
 
-      - name: Install dependencies from generated lock
-        run: |
-          python -m pip install \
-            --only-binary=:all: \
-            --require-hashes \
-            -r requirements-upstream-py312.lock
+      - name: Validate generated lock exists and is non-empty
+        run: test -s requirements-upstream-py312.lock
 
       - name: Upload generated dependency lock for review
         uses: actions/upload-artifact@v4
@@ -61,6 +59,13 @@ jobs:
           path: requirements-upstream-py312.lock
           if-no-files-found: error
           retention-days: 7
+
+      - name: Install dependencies from generated lock
+        run: |
+          python -m pip install \
+            --only-binary=:all: \
+            --require-hashes \
+            -r requirements-upstream-py312.lock
 
       - name: Expose pinned upstream source
         run: echo "PYTHONPATH=$GITHUB_WORKSPACE/upstream" >> "$GITHUB_ENV"

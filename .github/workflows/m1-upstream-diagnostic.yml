@@ -1,0 +1,50 @@
+name: M1 upstream workflow diagnostic
+
+on:
+  push:
+    branches:
+      - main
+      - feature/m1.6-upstream-workflow-diagnostic
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upstream-runner-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Report workflow and runner context
+        run: |
+          echo "M1 upstream diagnostic job started"
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Ref: $GITHUB_REF"
+          echo "Commit: $GITHUB_SHA"
+          uname -a
+
+      - name: Check out pinned upstream TensorTrade
+        uses: actions/checkout@v4
+        with:
+          repository: tensortrade-org/tensortrade
+          ref: d58afba23deb1fded39793203b7997c3990bb032
+          path: upstream
+
+      - name: Verify upstream checkout
+        run: |
+          test -d upstream/.git
+          git -C upstream rev-parse HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "d58afba23deb1fded39793203b7997c3990bb032"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Report Python toolchain
+        run: |
+          python --version
+          python -m pip --version

@@ -26,50 +26,51 @@ For this project, Python 3.12 is the verification target because it satisfies th
 package metadata and the Quick Start guidance. The README's Python 3.11 statement
 is treated as inconsistent documentation, not evidence of supported installation.
 
-## Runtime dependencies declared by upstream
+## Dependency input and lock policy
 
-The selected commit's `setup.py` declares:
+The selected upstream commit's `requirements.txt` contains version ranges for
+NumPy, pandas, Gymnasium, PyYAML, stochastic, TensorFlow, IPython, Matplotlib,
+Plotly, ipywidgets, deprecated, ta, and pytest.
 
-- `numpy>=1.26.4`
-- `pandas>=2.2.3,<3.0`
-- `gymnasium>=0.28.1`
-- `pyyaml>=5.1.2`
-- `stochastic>=0.6.0`
-- `tensorflow>=2.15.1`
-- `ipython>=7.12.0`
-- `matplotlib>=3.1.1`
-- `plotly>=4.5.0`
-- `deprecated>=1.2.13`
-- `ta>=0.4.7`
-- `pytest>=7.0.0`
+The upstream `setup.py` dependency metadata is not identical to
+`requirements.txt`. This verification job deliberately uses the pinned checkout's
+`requirements.txt` as its test-environment input, including its additional
+`ipywidgets` requirement. It does not claim that this file is the complete package
+metadata contract.
 
-The upstream `requirements.txt` additionally includes `ipywidgets>=7.0.0`.
-The installation metadata and requirements file are not identical; the verification
-job installs the package from its own metadata rather than assuming the requirements
-file is the authoritative runtime contract.
+The M1.1 workflow compiles a Python 3.12 lock with exact resolved versions and
+hashes using pinned `uv==0.9.5`, then installs only binary distributions with
+pip's `--require-hashes` enforcement. The generated lock is uploaded as a short-lived
+workflow artifact for review. It is not considered committed or authoritative until
+the artifact is inspected, committed to this repository, and the workflow is changed
+to install from that committed lock without resolving dependencies during CI.
 
-## Verification status
+Lock refreshes must be explicit and reviewed. The Python target, upstream commit,
+input requirements file, lock-generator version, and resulting lock changes should
+be reviewed together.
 
-The verification workflow installs upstream runtime/test dependencies from the
-pinned checkout's requirements file using wheel-only pip installation. It exposes
-the pinned checkout through PYTHONPATH instead of installing the source package.
-This avoids invoking upstream setup/build scripts during dependency installation.
+## Source execution boundary
+
+The workflow exposes the pinned checkout through `PYTHONPATH` instead of installing
+the source package. This avoids invoking upstream setup/build scripts during
+dependency installation.
 
 The upstream source is still trusted executable code: importing the package and
 running its tests execute Python code from the selected commit. The immutable
 commit pin makes the tested source revision reviewable; it does not make that code
 inherently safe.
 
-Dependency versions are not yet fully locked. The upstream requirements file uses
-version ranges, and pip therefore still resolves versions at workflow runtime.
-A committed, hash-verified Python 3.12 lock is a remaining security/reproducibility
-task. No successful installation, import, test-suite, or example execution is
-claimed until the corresponding GitHub Actions run is inspected.
+## Verification status
+
+No successful installation, import, test-suite, or example execution is claimed
+until the corresponding GitHub Actions run is inspected.
 
 | Check | Status |
 |---|---|
 | Select immutable upstream commit | Selected |
 | Inspect Python/dependency metadata | Inspected; README inconsistency documented |
+| Generate hash-verified Python 3.12 dependency lock | Pending CI artifact |
+| Commit reviewed dependency lock | Pending artifact inspection |
 | Clean Python 3.12 installation | Pending CI |
 | Import and version check | Pending CI |
 | Upstream unit tests | Pending CI |

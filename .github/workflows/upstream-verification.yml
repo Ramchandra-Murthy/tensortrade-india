@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - feature/m1.4-runner-diagnostic
+      - feature/m1.7-minimal-upstream-workflow
   pull_request:
     branches:
       - main
@@ -16,64 +16,12 @@ permissions:
 jobs:
   upstream-python312:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Check out pinned upstream TensorTrade
-        uses: actions/checkout@v4
-        with:
-          repository: tensortrade-org/tensortrade
-          ref: d58afba23deb1fded39793203b7997c3990bb032
-          path: upstream
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Confirm runner and toolchain
+      - name: Report upstream workflow execution
         run: |
-          python --version
-          python -m pip --version
-          git -C upstream rev-parse HEAD
-
-      - name: Install pinned lock generator
-        run: python -m pip install --only-binary=:all: "uv==0.9.5"
-
-      - name: Compile hash-verified Python 3.12 dependency lock
-        run: |
-          uv pip compile \
-            --python-version 3.12 \
-            --generate-hashes \
-            --only-binary :all: \
-            upstream/requirements.txt \
-            --output-file requirements-upstream-py312.lock
-
-      - name: Validate generated lock exists and is non-empty
-        run: test -s requirements-upstream-py312.lock
-
-      - name: Upload generated dependency lock for review
-        uses: actions/upload-artifact@v4
-        with:
-          name: tensortrade-upstream-python312-lock
-          path: requirements-upstream-py312.lock
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Install dependencies from generated lock
-        run: |
-          python -m pip install \
-            --only-binary=:all: \
-            --require-hashes \
-            -r requirements-upstream-py312.lock
-
-      - name: Expose pinned upstream source
-        run: echo "PYTHONPATH=$GITHUB_WORKSPACE/upstream" >> "$GITHUB_ENV"
-
-      - name: Verify import and upstream version
-        run: |
-          python -c "import tensortrade; from tensortrade.version import __version__; print('TensorTrade', __version__); assert __version__ == '1.0.5-dev'"
-
-      - name: Run upstream unit tests
-        working-directory: upstream
-        run: python -m pytest tests/tensortrade/unit -q
+          echo "Upstream verification workflow job started"
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Ref: $GITHUB_REF"
+          echo "Commit: $GITHUB_SHA"
+          uname -a

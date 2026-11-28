@@ -50,10 +50,21 @@ file is the authoritative runtime contract.
 
 ## Verification status
 
-No installation, import, test-suite, or example execution is claimed by this
-document alone. GitHub Actions is configured to perform the clean Python 3.12
-installation, import/version check, and upstream unit tests. Results must be read
-from the workflow run before marking those checks complete.
+The verification workflow installs upstream runtime/test dependencies from the
+pinned checkout's requirements file using wheel-only pip installation. It exposes
+the pinned checkout through PYTHONPATH instead of installing the source package.
+This avoids invoking upstream setup/build scripts during dependency installation.
+
+The upstream source is still trusted executable code: importing the package and
+running its tests execute Python code from the selected commit. The immutable
+commit pin makes the tested source revision reviewable; it does not make that code
+inherently safe.
+
+Dependency versions are not yet fully locked. The upstream requirements file uses
+version ranges, and pip therefore still resolves versions at workflow runtime.
+A committed, hash-verified Python 3.12 lock is a remaining security/reproducibility
+task. No successful installation, import, test-suite, or example execution is
+claimed until the corresponding GitHub Actions run is inspected.
 
 | Check | Status |
 |---|---|

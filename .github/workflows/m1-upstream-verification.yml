@@ -17,7 +17,7 @@ permissions:
 jobs:
   upstream-python312:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -49,12 +49,18 @@ jobs:
           python --version
           python -c "import sys; assert sys.version_info[:2] == (3, 12), sys.version"
 
-      - name: Report upstream workflow execution
+      - name: Create clean Python 3.12 virtual environment
+        run: python -m venv .venv
+
+      - name: Install committed dependencies with hash verification
         shell: bash
         run: |
-          echo "Upstream TensorTrade verification workflow executed successfully"
-          echo "Event: ${GITHUB_EVENT_NAME}"
-          echo "Ref: ${GITHUB_REF}"
-          echo "Commit: ${GITHUB_SHA}"
-          git -C upstream/tensortrade log -1 --oneline
-          uname -a
+          set -euo pipefail
+          .venv/bin/python -m pip install --disable-pip-version-check --require-hashes -r artifacts/requirements-upstream-py312.lock
+          .venv/bin/python -m pip check
+
+      - name: Report locked dependency installation
+        shell: bash
+        run: |
+          echo "Hash-verified dependency installation completed"
+          .venv/bin/python -m pip list --format=freeze

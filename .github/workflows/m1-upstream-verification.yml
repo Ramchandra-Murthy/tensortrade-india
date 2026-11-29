@@ -59,6 +59,9 @@ jobs:
           mkdir -p /tmp/stochastic-artifacts
           .venv/bin/python -m pip download --disable-pip-version-check --no-deps --dest /tmp/stochastic-artifacts "stochastic==0.6.0"
           sha256sum /tmp/stochastic-artifacts/*
+          mkdir -p /tmp/stochastic-sdist
+          .venv/bin/python -m pip download --disable-pip-version-check --no-deps --no-binary=:all: --dest /tmp/stochastic-sdist "stochastic==0.6.0"
+          sha256sum /tmp/stochastic-sdist/*
 
       - name: Install committed dependencies with hash verification
         shell: bash

@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import MutableMapping
 from dataclasses import dataclass, field
-from typing import Any, MutableMapping
+from typing import Any
 
 import numpy as np
 from gymnasium.spaces import Discrete
@@ -107,7 +108,8 @@ def build_simulation(
     """Build a fresh INR-funded TensorTrade environment with synthetic prices only."""
     if len(prices) < 3:
         raise ValueError("At least three prices are required for a simulation.")
-    if not np.isfinite(np.asarray(prices, dtype=float)).all() or any(price <= 0 for price in prices):
+    prices_array = np.asarray(prices, dtype=float)
+    if not np.isfinite(prices_array).all() or any(price <= 0 for price in prices):
         raise ValueError("Prices must all be finite positive numbers.")
     if not np.isfinite(initial_cash) or initial_cash <= 0:
         raise ValueError("Initial cash must be a finite positive number.")

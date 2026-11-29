@@ -2,8 +2,14 @@
 
 import pytest
 
-pytest.importorskip("tensortrade", reason="M2 integration tests run with the pinned upstream checkout")
-pytest.importorskip("streamlit", reason="Install the optional app dependency to test the UI")
+pytest.importorskip(
+    "tensortrade",
+    reason="M2 integration tests run with the pinned upstream checkout",
+)
+pytest.importorskip(
+    "streamlit",
+    reason="Install the optional app dependency to test the UI",
+)
 
 from streamlit.testing.v1 import AppTest
 

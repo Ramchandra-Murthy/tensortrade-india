@@ -6,6 +6,7 @@ on:
       - main
       - feature/m1.8-repository-checkout
       - feature/m1.9-pinned-upstream-checkout
+      - feature/m1.10-python312-setup
   pull_request:
     branches:
       - main
@@ -17,7 +18,7 @@ permissions:
 jobs:
   upstream-python312:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -37,6 +38,17 @@ jobs:
           echo "Expected upstream commit: ${expected}"
           echo "Actual upstream commit:   ${actual}"
           test "${actual}" = "${expected}"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify Python version
+        shell: bash
+        run: |
+          python --version
+          python -c "import sys; assert sys.version_info[:2] == (3, 12), sys.version"
 
       - name: Report upstream workflow execution
         run: |

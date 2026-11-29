@@ -1356,9 +1356,8 @@ stack-data==0.6.3 \
     --hash=sha256:836a778de4fec4dcd1dcd89ed8abff8a221f58308462e1c4aa2a3cf30148f0b9 \
     --hash=sha256:d5558e0c25a4cb0853cddad3d77da9891a08cb85dd9f9f91b9f8cd66e511e695
     # via ipython
-stochastic==0.7.0 \
-    --hash=sha256:b39b807886b9e92b7cba2848e85629cc07bab964f87a3317168b6b9de2e3394f \
-    --hash=sha256:c166b5f7707d0857597125dbffa03f59cb1ffb668cb027396d4cca69b3df1b7b
+stochastic==0.6.0 \
+    --hash=sha256:c0c9d662e6d4f113d441264a23710c1b896c52269aa775c9736ddc88f00ad419
     # via -r upstream/tensortrade/requirements.txt
 ta==0.11.0 \
     --hash=sha256:de86af43418420bd6b088a2ea9b95483071bf453c522a8441bc2f12bcf8493fd

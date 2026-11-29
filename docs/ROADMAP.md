@@ -29,10 +29,10 @@ M1 is a framework-verification milestone. It does not mean the Indian-market res
 M2 evidence: PR #22 merged and verified, including upstream Python 3.12 tests, M2 integration tests, Streamlit server smoke test, and official GBM example.
 
 ## M3 — India-market research foundation
-- [ ] M3.1: Complete NSE/BSE source and architecture audit; obtain user approval of data requirements and licensing boundary.
-- [ ] Define instrument and exchange metadata for NSE/BSE.
-- [ ] Define market calendar, sessions, and data-quality contracts.
-- [ ] Add historical data adapters with provenance and freshness checks.
+- [x] M3.1: Complete NSE/BSE source and architecture audit (PR #23); user approval of data requirements and licensing boundary remains a gate before provider implementation.
+- [ ] M3.2: Specify canonical instrument, exchange mapping, OHLCV, calendar/session, provenance, revision, and data-quality contracts (PR in review).
+- [ ] Implement approved contract models and deterministic synthetic-fixture validation tests (requires separate authorization).
+- [ ] Add historical data adapters with provenance and freshness checks (blocked on provider, entitlement, and data-requirement approval).
 - [ ] Add simulated Indian transaction-cost models.
 
 ## M4 — Scanner and candidate ranking

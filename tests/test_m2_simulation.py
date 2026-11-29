@@ -2,6 +2,8 @@
 
 import pytest
 
+pytest.importorskip("tensortrade", reason="M2 integration tests run with the pinned upstream checkout")
+
 from tensortrade_india.simulation import (
     build_simulation,
     get_or_create_simulation,

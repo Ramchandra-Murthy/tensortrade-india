@@ -87,7 +87,27 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/upstream/tensortrade
         run: |
           set -euo pipefail
-          .venv/bin/python -m pytest -q tests/test_m2_simulation.py
+          .venv/bin/python -m pytest -q tests/test_m2_*.py
+
+      - name: Smoke-test standalone Streamlit server
+        env:
+          PYTHONPATH: ${{ github.workspace }}/upstream/tensortrade
+        shell: bash
+        run: |
+          set -euo pipefail
+          .venv/bin/python -m streamlit run app.py --server.headless true --server.port 8501 > /tmp/m2-streamlit.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8501/_stcore/health >/dev/null; then
+              curl --fail --silent http://127.0.0.1:8501/ >/dev/null
+              echo "Streamlit server health check passed"
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/m2-streamlit.log
+          exit 1
 
       - name: Run official upstream GBM stochastic-data example
         env:

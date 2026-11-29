@@ -59,6 +59,14 @@ jobs:
           .venv/bin/python -m pip install --disable-pip-version-check --require-hashes -r artifacts/requirements-upstream-py312.lock
           .venv/bin/python -m pip check
 
+      - name: Import pinned TensorTrade and verify version
+        env:
+          PYTHONPATH: upstream/tensortrade
+        shell: bash
+        run: |
+          set -euo pipefail
+          .venv/bin/python -c "import tensortrade; from tensortrade.version import __version__; expected = '1.0.5-dev'; print(f'TensorTrade version: {__version__}'); assert __version__ == expected, f'Expected {expected}, got {__version__}'"
+
       - name: Report locked dependency installation
         shell: bash
         run: |

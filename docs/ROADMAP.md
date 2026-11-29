@@ -3,17 +3,22 @@
 ## M0 — Repository foundation
 - [x] Create standalone GitHub repository.
 - [x] Establish project metadata and development conventions.
-- [ ] Add CI and baseline tests.
-- [ ] Review and merge the foundation pull request.
+- [x] Add CI and baseline tests.
+- [x] Review and merge the foundation pull request.
 
 ## M1 — Upstream TensorTrade verification
 - [x] Select and pin an exact upstream TensorTrade commit.
-- [ ] Resolve documented Python and dependency-version inconsistencies.
-- [ ] Verify installation in a clean Python 3.12 environment.
-- [ ] Run the upstream unit tests and one official example.
-- [ ] Record logs, versions, and known limitations.
+- [x] Resolve and document upstream Python and dependency metadata inconsistencies.
+- [x] Verify installation in a clean Python 3.12 environment using the committed hash-verified lock.
+- [x] Import pinned TensorTrade and verify its version.
+- [x] Run the upstream unit tests (232 passed, 2 skipped; 32 warnings).
+- [x] Run one official upstream example (10-bar GBM stochastic-data example).
+- [x] Record workflow evidence, warnings, scope boundaries, and known limitations.
 
-M1 evidence and verification workflow: [UPSTREAM_VERIFICATION.md](UPSTREAM_VERIFICATION.md).
+M1 evidence: [UPSTREAM_VERIFICATION.md](UPSTREAM_VERIFICATION.md).  
+Final M1 report: [M1.18_FINAL_VERIFICATION_REPORT.md](M1.18_FINAL_VERIFICATION_REPORT.md).
+
+M1 is a framework-verification milestone. It does not mean the Indian-market research application or a trading system is complete.
 
 ## M2 — Minimal Streamlit proof of integration
 - [ ] Launch Streamlit independently.
@@ -45,6 +50,4 @@ M1 evidence and verification workflow: [UPSTREAM_VERIFICATION.md](UPSTREAM_VERIF
 - [ ] Add multi-experiment isolation and restart recovery tests.
 
 ## Safety boundary
-Initial development is research and simulation only. No broker connectivity,
-live orders, or capital deployment is in scope until separately reviewed and
-explicitly approved.
+Initial development is research and simulation only. No broker connectivity, live orders, or capital deployment is in scope until separately reviewed and explicitly approved.

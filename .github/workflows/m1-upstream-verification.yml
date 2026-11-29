@@ -69,7 +69,7 @@ jobs:
 
       - name: Run pinned upstream TensorTrade unit tests
         env:
-          PYTHONPATH: upstream/tensortrade
+          PYTHONPATH: .
         shell: bash
         run: |
           set -euo pipefail

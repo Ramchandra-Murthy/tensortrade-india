@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/m1.8-repository-checkout
+      - feature/m1.9-pinned-upstream-checkout
   pull_request:
     branches:
       - main
@@ -20,6 +21,22 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Check out pinned upstream TensorTrade
+        uses: actions/checkout@v4
+        with:
+          repository: tensortrade-org/tensortrade
+          ref: d58afba23deb1fded39793203b7997c3990bb032
+          path: upstream/tensortrade
+
+      - name: Verify pinned upstream commit
+        shell: bash
+        run: |
+          expected="d58afba23deb1fded39793203b7997c3990bb032"
+          actual="$(git -C upstream/tensortrade rev-parse HEAD)"
+          echo "Expected upstream commit: ${expected}"
+          echo "Actual upstream commit:   ${actual}"
+          test "${actual}" = "${expected}"
 
       - name: Report upstream workflow execution
         run: |

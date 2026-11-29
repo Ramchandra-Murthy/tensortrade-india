@@ -67,6 +67,14 @@ jobs:
           set -euo pipefail
           .venv/bin/python -c "import tensortrade; from tensortrade.version import __version__; expected = '1.0.5-dev'; print(f'TensorTrade version: {__version__}'); assert __version__ == expected, f'Expected {expected}, got {__version__}'"
 
+      - name: Run pinned upstream TensorTrade unit tests
+        env:
+          PYTHONPATH: upstream/tensortrade
+        shell: bash
+        run: |
+          set -euo pipefail
+          .venv/bin/python -m pytest -q upstream/tensortrade/tests/tensortrade/unit
+
       - name: Report locked dependency installation
         shell: bash
         run: |

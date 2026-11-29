@@ -73,7 +73,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          .venv/bin/python -m pytest -q upstream/tensortrade/tests/tensortrade/unit
+          cd upstream/tensortrade
+          ../../.venv/bin/python -m pytest -q tests/tensortrade/unit
 
       - name: Report locked dependency installation
         shell: bash

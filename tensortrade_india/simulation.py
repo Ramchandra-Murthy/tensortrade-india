@@ -136,7 +136,7 @@ def build_simulation(
         reward_scheme=SimpleProfit(),
         feed=observation_feed,
         window_size=1,
-        max_loss=0.95,
+        max_allowed_loss=0.95,
         enable_logger=False,
     )
     env.reset()

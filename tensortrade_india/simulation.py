@@ -121,9 +121,7 @@ def build_simulation(
         "m2-simulated-exchange",
         service=execute_order,
         options=ExchangeOptions(commission=0.001, is_live=False),
-    )(
-        Stream.source(list(prices), dtype="float").rename("INR-M2EQ")
-    )
+    )(Stream.source(list(prices), dtype="float").rename("INR-M2EQ"))
 
     cash_wallet = Wallet(exchange, initial_cash * inr)
     asset_wallet = Wallet(exchange, 0 * demo_equity)

@@ -62,6 +62,7 @@ jobs:
           mkdir -p artifacts
           uv pip compile \
             --python-version 3.12 \
+            --only-binary :all: \
             --generate-hashes \
             --output-file artifacts/requirements-upstream-py312.lock \
             upstream/tensortrade/requirements.txt

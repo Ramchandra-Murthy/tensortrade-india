@@ -1,0 +1,60 @@
+name: Upstream TensorTrade verification
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+      - "fix/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upstream-python312:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check out pinned upstream TensorTrade
+        uses: actions/checkout@v4
+        with:
+          repository: tensortrade-org/tensortrade
+          ref: d58afba23deb1fded39793203b7997c3990bb032
+          path: upstream/tensortrade
+
+      - name: Verify pinned upstream commit
+        shell: bash
+        run: |
+          expected="d58afba23deb1fded39793203b7997c3990bb032"
+          actual="$(git -C upstream/tensortrade rev-parse HEAD)"
+          echo "Expected upstream commit: ${expected}"
+          echo "Actual upstream commit:   ${actual}"
+          test "${actual}" = "${expected}"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify Python version
+        shell: bash
+        run: |
+          python --version
+          python -c "import sys; assert sys.version_info[:2] == (3, 12), sys.version"
+
+      - name: Report upstream workflow execution
+        shell: bash
+        run: |
+          echo "Upstream TensorTrade verification workflow executed successfully"
+          echo "Event: ${GITHUB_EVENT_NAME}"
+          echo "Ref: ${GITHUB_REF}"
+          echo "Commit: ${GITHUB_SHA}"
+          git -C upstream/tensortrade log -1 --oneline
+          uname -a

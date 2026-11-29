@@ -76,6 +76,37 @@ jobs:
           cd upstream/tensortrade
           ../../.venv/bin/python -m pytest -q tests/tensortrade/unit
 
+      - name: Run official upstream GBM stochastic-data example
+        env:
+          PYTHONPATH: upstream/tensortrade
+        shell: bash
+        run: |
+          set -euo pipefail
+          .venv/bin/python - <<'PY'
+          import numpy as np
+          import tensortrade.stochastic as sp
+
+          # Execute the GBM example documented in
+          # upstream/tensortrade/docs/source/examples/use_stochastic_data.md.
+          data = sp.gbm(
+              base_price=100,
+              base_volume=5,
+              start_date="2010-01-01",
+              times_to_generate=10,
+              time_frame="1h",
+          )
+
+          expected_columns = ["open", "high", "low", "close", "volume"]
+          assert list(data.columns) == expected_columns, data.columns.tolist()
+          assert len(data) == 10, f"Expected 10 hourly bars, got {len(data)}"
+          values = data[expected_columns].to_numpy(dtype=float)
+          assert np.isfinite(values).all(), "Generated OHLCV data contains non-finite values"
+          assert (data[["open", "high", "low", "close"]] > 0).all().all()
+          assert (data["volume"] >= 0).all()
+          print(f"Official GBM example passed: {len(data)} hourly OHLCV bars")
+          print(data.head(3).to_string())
+          PY
+
       - name: Report locked dependency installation
         shell: bash
         run: |

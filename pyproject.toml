@@ -13,6 +13,9 @@ authors = [{ name = "TensorTrade India contributors" }]
 dependencies = []
 
 [project.optional-dependencies]
+app = [
+  "streamlit>=1.41,<2",
+]
 dev = [
   "pytest>=8,<9",
   "ruff>=0.8,<1",

@@ -25,7 +25,10 @@ metric_columns[1].metric("Demo units", f"{units:,.4f}")
 metric_columns[2].metric("Portfolio net worth", f"₹{net_worth:,.2f}")
 
 st.subheader("Execute a simulated action")
-st.caption("Buy uses 25% of available cash; Sell disposes of 25% of available units; Hold submits no order.")
+st.caption(
+    "Buy uses 25% of available cash; Sell disposes of 25% of available units; "
+    "Hold submits no order."
+)
 
 buy_col, hold_col, sell_col = st.columns(3)
 if buy_col.button("Buy", use_container_width=True, disabled=simulation.terminated):

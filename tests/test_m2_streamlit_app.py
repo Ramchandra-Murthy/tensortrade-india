@@ -1,5 +1,6 @@
 """Smoke tests for the standalone Streamlit application."""
 
+from importlib import import_module
 from pathlib import Path
 
 import pytest
@@ -13,8 +14,7 @@ pytest.importorskip(
     reason="Install the optional app dependency to test the UI",
 )
 
-from streamlit.testing.v1 import AppTest
-
+AppTest = import_module("streamlit.testing.v1").AppTest
 
 APP_PATH = Path(__file__).resolve().parents[1] / "app.py"
 

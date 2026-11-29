@@ -52,17 +52,6 @@ jobs:
       - name: Create clean Python 3.12 virtual environment
         run: python -m venv .venv
 
-      - name: Inspect Python 3.12-compatible stochastic 0.6.0 artifacts
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/stochastic-artifacts
-          .venv/bin/python -m pip download --disable-pip-version-check --no-deps --dest /tmp/stochastic-artifacts "stochastic==0.6.0"
-          sha256sum /tmp/stochastic-artifacts/*
-          mkdir -p /tmp/stochastic-sdist
-          .venv/bin/python -m pip download --disable-pip-version-check --no-deps --no-binary=:all: --dest /tmp/stochastic-sdist "stochastic==0.6.0"
-          sha256sum /tmp/stochastic-sdist/*
-
       - name: Install committed dependencies with hash verification
         shell: bash
         run: |

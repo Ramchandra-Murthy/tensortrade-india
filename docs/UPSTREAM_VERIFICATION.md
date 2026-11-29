@@ -41,7 +41,7 @@ The upstream source is still trusted executable code: importing the package and 
 
 ## Final verification status (2026-11-29)
 
-The post-merge verification run is [GitHub Actions run 46261043818](https://github.com/Ramchandra-Murthy/tensortrade-india/actions/runs/46261043818), on main commit `ee72ba74999d812688d6d100facdbd515571e93b).
+The post-merge verification run is [GitHub Actions run 46261043818](https://github.com/Ramchandra-Murthy/tensortrade-india/actions/runs/46261043818), on main commit `ee72ba74999d812688d6d100facdbd515571e93b`).
 
 | Check | Result |
 |---|---|

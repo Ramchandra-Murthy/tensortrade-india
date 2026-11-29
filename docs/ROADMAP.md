@@ -21,12 +21,15 @@ Final M1 report: [M1.18_FINAL_VERIFICATION_REPORT.md](M1.18_FINAL_VERIFICATION_R
 M1 is a framework-verification milestone. It does not mean the Indian-market research application or a trading system is complete.
 
 ## M2 — Minimal Streamlit proof of integration
-- [ ] Launch Streamlit independently.
-- [ ] Initialize a TensorTrade environment from the application layer.
-- [ ] Execute simulated Buy/Sell/Hold actions.
-- [ ] Verify portfolio state and persistence across Streamlit reruns.
+- [x] Launch Streamlit independently.
+- [x] Initialize a TensorTrade environment from the application layer.
+- [x] Execute simulated Buy/Sell/Hold actions.
+- [x] Verify portfolio state and persistence across Streamlit reruns.
+
+M2 evidence: PR #22 merged and verified, including upstream Python 3.12 tests, M2 integration tests, Streamlit server smoke test, and official GBM example.
 
 ## M3 — India-market research foundation
+- [ ] M3.1: Complete NSE/BSE source and architecture audit; obtain user approval of data requirements and licensing boundary.
 - [ ] Define instrument and exchange metadata for NSE/BSE.
 - [ ] Define market calendar, sessions, and data-quality contracts.
 - [ ] Add historical data adapters with provenance and freshness checks.
